@@ -2,14 +2,14 @@
 # Modern _s Theme Setup Script
 # Run this AFTER cloning/copying the theme to wp-content/themes/
 # Usage: ./setup.sh <theme-slug> "<Theme Name>" "<Author>" "<Author URI>" [-y]
-# Example: ./setup.sh sundp "a2c - Theme" "Martin" "https://able2create.com"
+# Example: ./setup.sh your-theme-slug "Your Theme Name" "Your Name" "https://example.com"
 # -y answers both questions (continue, clean up development files) with yes.
 
 set -euo pipefail
 
 if [ "$#" -lt 4 ]; then
     echo "Usage: $0 <theme-slug> \"<Theme Name>\" \"<Author>\" \"<Author URI>\" [-y]"
-    echo "Example: $0 sundp \"a2c - Theme\" \"Martin\" \"https://able2create.com\""
+    echo "Example: $0 your-theme-slug \"Your Theme Name\" \"Your Name\" \"https://example.com\""
     exit 1
 fi
 

@@ -31,12 +31,12 @@ Installation
 With the install script:
 
 ```bash
-./install-theme.sh sundp "a2c - Theme" "Martin" "https://able2create.com"
+./install-theme.sh your-theme-slug "Your Theme Name" "Your Name" "https://example.com"
 ```
 
 Arguments: theme slug, theme name, author name, author URL. The script copies the files, replaces the placeholders and renames files. More detail in [INSTALL.md](INSTALL.md).
 
-Manually: copy the theme to `wp-content/themes/your-theme-name/`, then
+Manually: copy the theme to `wp-content/themes/your-theme-slug/`, then
 
 - replace `'_s'` with `'your-theme-slug'` and `_s_` with `your_theme_slug_`
 - update the `style.css` header
