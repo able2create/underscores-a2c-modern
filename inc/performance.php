@@ -32,9 +32,11 @@ add_filter( 'tiny_mce_plugins', function ( array $plugins ): array {
 
 /**
  * Remove jQuery Migrate (not needed for modern code).
+ * Kept while SCRIPT_DEBUG is on: only then does Migrate log deprecation warnings,
+ * which show what breaks with jQuery 4.
  */
 add_action( 'wp_default_scripts', function ( $scripts ): void {
-	if ( ! is_admin() && isset( $scripts->registered['jquery'] ) ) {
+	if ( ! is_admin() && ! SCRIPT_DEBUG && isset( $scripts->registered['jquery'] ) ) {
 		$script = $scripts->registered['jquery'];
 		if ( $script->deps ) {
 			$script->deps = array_diff( $script->deps, [ 'jquery-migrate' ] );

@@ -146,18 +146,25 @@ add_action( 'init', function (): void {
 // ─── Prevent User Enumeration ─────────────────────────────────────────────────
 
 /**
- * Redirect author archive pages (prevents username exposure via URL).
- * Priority 1 runs before redirect_canonical, which would otherwise answer
- * ?author=1 with a redirect to /author/username/.
+ * Answer author archives with a 404, whether or not the user exists.
+ * Runs before the query, so existing and unknown usernames get the same response
+ * (also for feeds, paging and ?author=N, which core would redirect to /author/username/).
  */
-add_action( 'template_redirect', function (): void {
-	// Only numeric ?author=N is the enumeration vector; other values belong to plugins.
-	$author_param = isset( $_GET['author'] ) ? sanitize_text_field( wp_unslash( $_GET['author'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	if ( is_author() || is_numeric( $author_param ) ) {
-		wp_safe_redirect( home_url( '/' ), 301 );
-		exit;
+add_filter( 'request', function ( array $query_vars ): array {
+	if ( is_admin() || ! empty( $query_vars['rest_route'] ) ) {
+		return $query_vars;
 	}
-}, 1 );
+
+	// Values without an ID, such as ?author=foo, are no author query in core and may belong to plugins.
+	$author       = $query_vars['author'] ?? '';
+	$is_author_id = is_scalar( $author ) && preg_match( '/[1-9]/', (string) $author );
+
+	if ( $is_author_id || ! empty( $query_vars['author_name'] ) ) {
+		return array( 'error' => '404' );
+	}
+
+	return $query_vars;
+}, 99 );
 
 /**
  * Remove the users sitemap (wp-sitemap-users-1.xml lists author slugs).

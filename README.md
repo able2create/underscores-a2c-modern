@@ -13,15 +13,17 @@ Requirements
 ---------------
 
 - PHP 8.4+
-- WordPress 6.7+ (tested up to 7.1)
+- WordPress 6.7+ (tested up to 7.2)
 - Composer, optional and only for the lint tools
 
-WordPress 7.1
+WordPress 7.2
 ---------------
 
 The block editor is always rendered in an iframe, also for classic themes. Editor styling therefore comes only from `editor-style.css` (loaded via `add_editor_style()`) and the `theme.json` presets. CSS printed via `admin_head` or `admin_enqueue_scripts` does not reach the editor canvas.
 
-`theme.json` also styles the Breadcrumbs and Icon blocks and adds `:hover`/`:focus` states for the Navigation block.
+`theme.json` also styles the Breadcrumbs and Icon blocks and adds `:hover`/`:focus` states for the Navigation block. For 7.2 it adds text shadow presets and label styles; older versions ignore them.
+
+The `/random/` redirect introduced in 7.2 is disabled (see [Opinionated defaults](#opinionated-defaults)). When updating an existing site, save the permalinks once so the old rewrite rules are removed.
 
 Installation
 ---------------
@@ -64,7 +66,7 @@ Performance
 ---------------
 
 `inc/performance.php`:
-- Emoji scripts and jQuery Migrate removed
+- Emoji scripts and jQuery Migrate removed (Migrate stays while `SCRIPT_DEBUG` is on, to show deprecation warnings)
 - Emoji DNS prefetch removed (resource hints added by plugins are kept)
 - Dashicons not loaded for logged-out visitors
 - Heartbeat API disabled on the frontend
@@ -91,12 +93,12 @@ Security
   ```php
   add_filter( '_s_rest_blocked_namespaces', fn( array $ns ): array => [ ...$ns, 'some-plugin/v1' ] );
   ```
-- User enumeration blocked: anonymous REST user routes, numeric `?author=N` and author archives, users sitemap, author data in oEmbed, and the lost-password form no longer reveals whether an account exists
+- User enumeration blocked: anonymous REST user routes, author archives and `?author=N` (always 404), users sitemap, author data in oEmbed, and the lost-password form no longer reveals whether an account exists
 
 Opinionated defaults
 ---------------
 
-Four defaults can be switched off with the `_s_features` filter, for example in a small plugin or a child theme:
+Five defaults can be switched off with the `_s_features` filter, for example in a small plugin or a child theme:
 
 ```php
 add_filter( '_s_features', fn( array $features ): array => [
@@ -111,6 +113,7 @@ All keys are `true` by default:
 - `remove_widgets`: Archives, Calendar, Categories, Meta, Recent Comments, Recent Posts, RSS and Tag Cloud widgets are unregistered
 - `disable_heartbeat`: Heartbeat API is deregistered on the frontend
 - `remove_dashicons`: Dashicons are not loaded for logged-out visitors
+- `disable_random`: the `/random/` redirect of WordPress 7.2+ is off. Save the permalinks after changing this
 
 Everything else can be changed in `inc/security.php` and `inc/performance.php` directly.
 

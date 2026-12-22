@@ -9,13 +9,14 @@
  */
 
 if ( ! defined( '_S_VERSION' ) ) {
-	define( '_S_VERSION', '3.1.3' );
+	define( '_S_VERSION', '3.2.0' );
 }
 
 /**
  * Whether one of the theme's opinionated defaults is active.
  *
  * Available features (all enabled by default):
+ * - disable_random:    /random/ redirect of WordPress 7.2+ off (functions.php)
  * - disable_comments:  comments/trackbacks off site-wide; XML-RPC pingbacks stay off (inc/security.php)
  * - remove_widgets:    unused core widgets unregistered (functions.php)
  * - disable_heartbeat: Heartbeat API off on the frontend (inc/performance.php)
@@ -34,6 +35,7 @@ function _s_feature_enabled( string $feature ): bool {
 			'remove_widgets'    => true,
 			'disable_heartbeat' => true,
 			'remove_dashicons'  => true,
+			'disable_random'    => true,
 		)
 	);
 
@@ -173,6 +175,15 @@ add_action(
 		unregister_widget( 'WP_Widget_Tag_Cloud' );
 	},
 	11
+);
+
+/**
+ * Disable the /random/ redirect to a random post (WordPress 7.2+).
+ * On existing sites, save the permalinks once so the stored rewrite rules are rebuilt.
+ */
+add_filter(
+	'wp_enable_random_content_redirect',
+	fn( $enabled ): bool => _s_feature_enabled( 'disable_random' ) ? false : (bool) $enabled
 );
 
 /**
