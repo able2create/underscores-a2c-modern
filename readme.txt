@@ -6,7 +6,7 @@ Tags: accessibility-ready, custom-background, custom-logo, custom-menu, featured
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 3.2.0
+Stable tag: 3.3.0
 License: GNU General Public License v2 or later
 License URI: LICENSE
 
@@ -33,6 +33,12 @@ inc/security.php disables XML-RPC, pingbacks, file editing and comments, and lim
 Yes, tested with WordPress 7.2. The block editor is always iframed; editor-style.css and theme.json style it. theme.json also styles the Breadcrumbs and Icon blocks.
 
 == Changelog ==
+
+= 3.3.0 =
+* Added: German translation (languages/de_DE.po and .mo), used for all German locales including de_AT and de_DE_formal
+* languages/_s.pot regenerated; it was still the 2020 Underscores version
+* setup.sh and install-theme.sh also replace the text domain in .po and .pot files
+* Documentation: SCHNELLSTART.md removed, its content is part of INSTALL.md
 
 = 3.2.0 =
 * WordPress 7.2 "Vince" support
