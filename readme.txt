@@ -4,9 +4,9 @@ Contributors: able2create
 Tags: accessibility-ready, custom-background, custom-logo, custom-menu, featured-images, translation-ready, one-column
 
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 3.1.3
+Stable tag: 3.2.0
 License: GNU General Public License v2 or later
 License URI: LICENSE
 
@@ -14,7 +14,7 @@ A minimal, modern WordPress starter theme. Built with PHP 8.4+, pure CSS/JS. No 
 
 == Description ==
 
-A modernized fork of the Underscores (_s) starter theme. PHP 8.4+, theme.json V3 and plain CSS; the only JavaScript is the Customizer live preview. inc/security.php and inc/performance.php ship hardening defaults, and comments, widget removal, frontend heartbeat and Dashicons removal can be switched off with the `_s_features` filter.
+A modernized fork of the Underscores (_s) starter theme. PHP 8.4+, theme.json V3 and plain CSS; the only JavaScript is the Customizer live preview. inc/security.php and inc/performance.php ship hardening defaults, and comments, widget removal, frontend heartbeat, Dashicons removal and the disabled /random/ redirect can be switched off with the `_s_features` filter.
 
 == Installation ==
 
@@ -26,13 +26,23 @@ A modernized fork of the Underscores (_s) starter theme. PHP 8.4+, theme.json V3
 
 = Which plugin features does the theme restrict? =
 
-inc/security.php disables XML-RPC, pingbacks, file editing and comments, and limits the core wp/v2 REST namespace to logged-in users. REST namespaces of plugins (for example wp-statistics/v2) stay reachable for anonymous visitors; add a namespace to the `_s_rest_blocked_namespaces` filter to restrict it. Comments, widget removal, frontend heartbeat and Dashicons removal can be turned off with the `_s_features` filter. See README.md for the details.
+inc/security.php disables XML-RPC, pingbacks, file editing and comments, and limits the core wp/v2 REST namespace to logged-in users. REST namespaces of plugins (for example wp-statistics/v2) stay reachable for anonymous visitors; add a namespace to the `_s_rest_blocked_namespaces` filter to restrict it. Comments, widget removal, frontend heartbeat, Dashicons removal and the disabled /random/ redirect can be turned off with the `_s_features` filter. See README.md for the details.
 
-= Is it compatible with WordPress 7.1? =
+= Is it compatible with WordPress 7.2? =
 
-Yes, tested with WordPress 7.1. The block editor is always iframed; editor-style.css and theme.json style it. theme.json also styles the Breadcrumbs and Icon blocks.
+Yes, tested with WordPress 7.2. The block editor is always iframed; editor-style.css and theme.json style it. theme.json also styles the Breadcrumbs and Icon blocks.
 
 == Changelog ==
+
+= 3.2.0 =
+* WordPress 7.2 "Vince" support
+* Fixed: core font sizes replaced the theme's small, medium, large and x-large presets (`defaultFontSizes` is now false). Existing sites that use these sizes will look different
+* Fixed: border radius presets were ignored; they are now defined as `border.radiusSizes`
+* Fixed: input styles in theme.json were ignored; the element is now `textInput`
+* Fixed: author archives answered 301 for existing and 404 for unknown users, which revealed usernames; they now always return 404
+* Added: `disable_random` feature, turns off the /random/ redirect of WordPress 7.2. Save the permalinks once after updating
+* Added: text shadow presets and label styles in theme.json (used by WordPress 7.2+)
+* jQuery Migrate stays loaded while SCRIPT_DEBUG is on, so its deprecation warnings are visible before jQuery 4
 
 = 3.1.3 =
 * Documentation: the `disable_comments` switch does not bring back XML-RPC pingbacks, since XML-RPC is disabled separately in inc/security.php
