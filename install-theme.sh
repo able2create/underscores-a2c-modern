@@ -66,10 +66,11 @@ while IFS= read -r -d '' f; do
     s/\b_S_/$ENV{SLUG_UPPER}_/g;
     s/\b_s-/$ENV{SLUG}-/g;
     s/\@package _s\b/\@package $ENV{SLUG}/g;
+    s/^("(?:X-Domain|Project-Id-Version): )_s\b/$1$ENV{SLUG}/;
     s/^( \* )_s( functions and definitions)/$1$ENV{NAME}$2/;
   ' "$f"
 done < <(find "$TARGET_DIR" -type f \
-  \( -name "*.php" -o -name "*.css" -o -name "*.js" -o -name "*.json" -o -name "*.pot" \) \
+  \( -name "*.php" -o -name "*.css" -o -name "*.js" -o -name "*.json" -o -name "*.po" -o -name "*.pot" \) \
   -not -path "*/.git/*" -not -path "*/node_modules/*" -not -path "*/vendor/*" -print0)
 
 # style.css header

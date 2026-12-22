@@ -62,7 +62,7 @@ export SLUG="$THEME_SLUG" SLUG_UNDER="$THEME_SLUG_UNDER" SLUG_UPPER="$THEME_SLUG
 # Values are passed through the environment, so quotes, slashes and & in the
 # theme name or author are safe. \b in front keeps words like "has_s_" intact.
 find "$THEME_DIR" -type f \
-    \( -name "*.php" -o -name "*.css" -o -name "*.js" -o -name "*.json" \) \
+    \( -name "*.php" -o -name "*.css" -o -name "*.js" -o -name "*.json" -o -name "*.po" -o -name "*.pot" \) \
     -not -path "*/.git/*" -not -path "*/node_modules/*" -not -path "*/vendor/*" \
     -print0 | while IFS= read -r -d '' file; do
     perl -pi -e '
@@ -72,6 +72,7 @@ find "$THEME_DIR" -type f \
         s/\b_S_/$ENV{SLUG_UPPER}_/g;
         s/\b_s-/$ENV{SLUG}-/g;
         s/\@package _s\b/\@package $ENV{SLUG}/g;
+        s/^("(?:X-Domain|Project-Id-Version): )_s\b/$1$ENV{SLUG}/;
         s/^( \* )_s( functions and definitions)/$1$ENV{NAME}$2/;
     ' "$file"
 done
@@ -100,7 +101,7 @@ echo "(Removes: .git, .github, .gitignore, documentation, composer.json, phpcs.x
 if ask "Clean up?"; then
     rm -rf "$THEME_DIR/.git" "$THEME_DIR/.github"
     rm -f "$THEME_DIR/.gitignore" "$THEME_DIR/README.md" "$THEME_DIR/readme.txt" \
-          "$THEME_DIR/INSTALL.md" "$THEME_DIR/SCHNELLSTART.md" \
+          "$THEME_DIR/INSTALL.md" \
           "$THEME_DIR/composer.json" "$THEME_DIR/composer.lock" "$THEME_DIR/phpcs.xml.dist" \
           "$THEME_DIR/install-theme.sh"
     echo "Cleanup complete."

@@ -13,7 +13,7 @@ Here are some tips to consider and to help you write a great report:
 * `_s` supports Microsoft Internet Explorer 11 and Edge, as well as the latest two versions of all other major browsers.
 * `_s` is backwards compatible with the two versions prior to the current stable version of WordPress.
 * `_s` uses HTML5 markup.
-* We decided not to include translations [[#50](https://github.com/Automattic/_s/pull/50)] beyond the existing `_s.pot` file, a RTL stylesheet [[#263](https://github.com/Automattic/_s/pull/263)], or editor styles [[#225](https://github.com/Automattic/_s/pull/225)], as they are likely to change during development of an `_s` based theme.
+* Besides the `_s.pot` file, the only included translation is German (`languages/de_DE.po`). We decided not to include a RTL stylesheet [[#263](https://github.com/Automattic/_s/pull/263)], or editor styles [[#225](https://github.com/Automattic/_s/pull/225)], as they are likely to change during development of an `_s` based theme.
 
 ## Sending a Pull Request
 
@@ -30,7 +30,7 @@ Found a bug you can fix? Fantastic! Patches are always welcome. Here's a few tip
 3. When submitting a change that affects SCSS sources, please make sure there is no linting errors using `npm run lint:scss`, then generate the css files using `npm run compile:css` and `npm run compile:rtl`.
 4. When submitting a change that affects PHP files, please make sure there is no syntax or linting errors by running `composer lint:php` then `composer lint:wpcs`.
 5. When submitting a change that affects JS files, please make sure there is no linting errors by running `npm run lint:js`.
-6. When submitting a change that affects text strings, make sure to regenerate the POT file by running `composer make-pot`.
+6. When submitting a change that affects text strings, make sure to run `composer make-pot` and `composer update-po`, translate the new strings in `languages/de_DE.po`, then run `composer make-mo`.
 
 By contributing code to `_s`, you grant its use under the [GNU General Public License v2 (or later)](LICENSE).
 

@@ -55,7 +55,16 @@ composer install
 composer lint:wpcs   # WordPress Coding Standards
 composer lint:php    # PHP syntax
 composer make-pot    # regenerate languages/_s.pot (needs WP-CLI)
+composer update-po   # merge new strings into languages/*.po (needs WP-CLI)
+composer make-mo     # compile languages/*.po to .mo (needs WP-CLI)
 ```
+
+Translations
+---------------
+
+Code and source strings are English. `languages/de_DE.po` and `.mo` contain the German translation, which is used for every German locale (`de_DE`, `de_DE_formal`, `de_AT`, `de_CH` ...). The wording avoids both "du" and "Sie". To override it for one locale, add a complete `languages/<locale>.mo`, for example `de_AT.mo`.
+
+After changing strings, run `make-pot` and `update-po`, translate the new entries in `de_DE.po`, then run `make-mo`. In a renamed theme, use WP-CLI directly with `languages/your-theme-slug.pot`.
 
 Browser support
 ---------------
@@ -131,6 +140,7 @@ _s/
 │   └── security.php           # Security defaults
 ├── js/
 │   └── customizer.js          # Customizer live preview (only JS in the theme)
+├── languages/                 # .pot template and German translation
 ├── template-parts/            # Template parts
 ├── functions.php              # Theme setup
 ├── style.css                  # Stylesheet

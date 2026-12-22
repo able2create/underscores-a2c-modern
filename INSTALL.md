@@ -1,8 +1,8 @@
 # Installation
 
-Requirements: PHP 8.4+, WordPress 6.7+, `perl` and `tar` (present on practically every Linux/macOS host). WP-CLI is optional.
+Requirements: PHP 8.4+, WordPress 6.7+, `perl` and `tar` (present on practically every Linux/macOS host), `git` for option 2. WP-CLI is optional.
 
-Both scripts replace the `_s` placeholders (text domain, function prefix, constants, style handles) with your theme slug. A German-language installation needs nothing extra, but the theme ships no translation: its few frontend strings stay English until you add a `.po/.mo` for your text domain.
+Both scripts replace the `_s` placeholders (text domain, function prefix, constants, style handles) with your theme slug. A German translation is included and is used automatically when the site language is any German variant. `languages/de_DE.mo` is named after the locale, not the slug, so it needs no renaming.
 
 ## Option 1: install-theme.sh (copy into a WordPress install)
 
@@ -29,6 +29,17 @@ wp theme activate your-theme-slug
 
 `setup.sh` modifies the files in the directory it lives in. It asks to continue and whether to remove development files (`.git`, `.github`, docs, `composer.json`, `phpcs.xml.dist`, the install scripts); `-y` as a fifth argument answers both with yes. The directory name must match the slug, so rename it afterwards as shown.
 
+Everything in one command:
+
+```bash
+cd wp-content/themes/ && \
+git clone https://github.com/able2create/underscores-a2c-modern.git _s && \
+cd _s && \
+./setup.sh your-theme-slug "Your Theme Name" "Your Name" "https://example.com" -y && \
+cd .. && mv _s your-theme-slug && \
+wp theme activate your-theme-slug
+```
+
 ## Manual installation
 
 1. Copy the theme to `wp-content/themes/your-theme-slug/`.
@@ -39,7 +50,7 @@ wp theme activate your-theme-slug
    - `_s-` with `your-theme-slug-` (style and script handles)
    - `@package _s` with `@package your-theme-slug`
 3. Edit the `style.css` header: Theme Name, Author, Author URI, Text Domain.
-4. Rename `languages/_s.pot` to `languages/your-theme-slug.pot`.
+4. Rename `languages/_s.pot` to `languages/your-theme-slug.pot`. Leave `de_DE.po` and `de_DE.mo` as they are.
 5. Activate it in the admin (Appearance > Themes) or with `wp theme activate your-theme-slug`.
 
 ## After installing

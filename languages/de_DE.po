@@ -1,0 +1,384 @@
+# Copyright (C) 2026 Automattic
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: German\n"
+"Last-Translator: \n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-22T10:05:42+00:00\n"
+"POT-Creation-Date: 2026-12-22T10:05:42+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: _s 3.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/underscores-a2c-modern\n"
+"X-Domain: _s\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "_s"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css:3
+msgid "https://github.com/able2create/underscores-a2c-modern"
+msgstr ""
+
+#. Description of the theme
+#: style.css:6
+msgid "A minimal, modern WordPress starter theme. Built with PHP 8.4+, pure CSS/JS. No build process. Plugin-friendly. Based on Underscores."
+msgstr "Ein minimales, modernes WordPress-Starter-Theme mit PHP 8.4+ und reinem CSS/JS. Kein Build-Prozess. Plugin-freundlich. Basiert auf Underscores."
+
+#. Author of the theme
+#: style.css:4
+msgid "Automattic"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css:5
+msgid "https://automattic.com/"
+msgstr ""
+
+#: 404.php:9
+msgid "Oops! That page can&rsquo;t be found."
+msgstr "Seite nicht gefunden"
+
+#: 404.php:13
+msgid "It looks like nothing was found at this location. Maybe try one of the links below or a search?"
+msgstr "Unter dieser Adresse ist nichts zu finden. Vielleicht hilft einer der folgenden Links oder die Suche weiter."
+
+#: 404.php:20
+msgid "Recent Posts"
+msgstr "Neueste Beiträge"
+
+#: 404.php:37
+msgid "Most Used Categories"
+msgstr "Häufigste Kategorien"
+
+#: 404.php:54
+msgid "Archives"
+msgstr "Archiv"
+
+#: 404.php:55
+msgid "Try looking in the monthly archives."
+msgstr "Beiträge nach Monat:"
+
+#: 404.php:69
+msgid "Tags"
+msgstr "Schlagwörter"
+
+#. translators: 1: title.
+#: comments.php:18
+#, php-format
+msgid "One thought on &ldquo;%1$s&rdquo;"
+msgstr "Ein Kommentar zu &bdquo;%1$s&ldquo;"
+
+#. translators: 1: comment count number, 2: title.
+#: comments.php:24
+#, php-format
+msgctxt "comments title"
+msgid "%1$s thought on &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
+msgstr[0] "%1$s Kommentar zu &bdquo;%2$s&ldquo;"
+msgstr[1] "%1$s Kommentare zu &bdquo;%2$s&ldquo;"
+
+#: comments.php:51
+msgid "Comments are closed."
+msgstr "Die Kommentare sind geschlossen."
+
+#: footer.php:3
+#: functions.php:58
+msgid "Footer"
+msgstr "Footer"
+
+#. translators: 1: current year, 2: site name.
+#: footer.php:19
+#, php-format
+msgid "&copy; %1$s %2$s"
+msgstr "&copy; %1$s %2$s"
+
+#: functions.php:57
+msgid "Primary"
+msgstr "Hauptmenü"
+
+#: header.php:14
+msgid "Skip to content"
+msgstr "Zum Inhalt springen"
+
+#: inc/security.php:70
+msgid "REST API access restricted."
+msgstr "Der Zugriff auf die REST-API ist eingeschränkt."
+
+#: inc/security.php:200
+msgid "Login credentials are incorrect."
+msgstr "Die Zugangsdaten sind nicht korrekt."
+
+#. translators: %s: post date.
+#: inc/template-tags.php:24
+#, php-format
+msgctxt "post date"
+msgid "Posted on %s"
+msgstr "Veröffentlicht am %s"
+
+#. translators: %s: post author.
+#: inc/template-tags.php:39
+#, php-format
+msgctxt "post author"
+msgid "by %s"
+msgstr "von %s"
+
+#. translators: used between list items, there is a space after the comma
+#: inc/template-tags.php:55
+msgid ", "
+msgstr ", "
+
+#. translators: 1: list of categories.
+#: inc/template-tags.php:58
+#, php-format
+msgid "Posted in %1$s"
+msgstr "Kategorien: %1$s"
+
+#. translators: used between list items, there is a space after the comma
+#: inc/template-tags.php:62
+msgctxt "list item separator"
+msgid ", "
+msgstr ", "
+
+#. translators: 1: list of tags.
+#: inc/template-tags.php:65
+#, php-format
+msgid "Tagged %1$s"
+msgstr "Schlagwörter: %1$s"
+
+#. translators: %s: post title
+#: inc/template-tags.php:75
+#, php-format
+msgid "Leave a Comment<span class=\"screen-reader-text\"> on %s</span>"
+msgstr "Kommentar schreiben<span class=\"screen-reader-text\"> zu %s</span>"
+
+#. translators: %s: Name of current post. Only visible to screen readers
+#: inc/template-tags.php:92
+#: template-parts/content-page.php:28
+#, php-format
+msgid "Edit <span class=\"screen-reader-text\">%s</span>"
+msgstr "Bearbeiten<span class=\"screen-reader-text\">: %s</span>"
+
+#. translators: %s: search query.
+#: search.php:13
+#, php-format
+msgid "Search Results for: %s"
+msgstr "Suchergebnisse für: %s"
+
+#: single.php:15
+msgid "Previous:"
+msgstr "Zurück:"
+
+#: single.php:16
+msgid "Next:"
+msgstr "Weiter:"
+
+#: template-parts/content-none.php:3
+msgid "Nothing Found"
+msgstr "Nichts gefunden"
+
+#. translators: 1: link to WP admin new post page.
+#: template-parts/content-none.php:13
+#, php-format
+msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+msgstr "Bereit für den ersten Beitrag? <a href=\"%1$s\">Hier geht es los</a>."
+
+#: template-parts/content-none.php:26
+msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
+msgstr "Zu diesen Suchbegriffen wurde nichts gefunden. Bitte mit anderen Begriffen versuchen."
+
+#: template-parts/content-none.php:33
+msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
+msgstr "Hier ist nichts zu finden. Vielleicht hilft die Suche weiter."
+
+#: template-parts/content-page.php:14
+#: template-parts/content.php:42
+msgid "Pages:"
+msgstr "Seiten:"
+
+#. translators: %s: Name of current post. Only visible to screen readers
+#: template-parts/content.php:29
+#, php-format
+msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
+msgstr "Weiterlesen<span class=\"screen-reader-text\">: &bdquo;%s&ldquo;</span>"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Base"
+msgstr "Basis"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Contrast"
+msgstr "Kontrast"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary"
+msgstr "Primär"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Secondary"
+msgstr "Sekundär"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr "Akzent"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Highlight"
+msgstr "Hervorhebung"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Border"
+msgstr "Rahmen"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Surface"
+msgstr "Fläche"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Primary to Secondary"
+msgstr "Primär zu Sekundär"
+
+#: theme.json
+msgctxt "Text shadow name"
+msgid "Soft"
+msgstr "Weich"
+
+#: theme.json
+msgctxt "Text shadow name"
+msgid "Strong"
+msgstr "Kräftig"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr "Klein"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "Mittel"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr "Groß"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra Large"
+msgstr "Extragroß"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "2X Large"
+msgstr "2X-Groß"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "System Font"
+msgstr "Systemschrift"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Monospace"
+msgstr "Monospace"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Extra Small"
+msgstr "Extraklein"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Small"
+msgstr "Klein"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Medium"
+msgstr "Mittel"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Large"
+msgstr "Groß"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Extra Large"
+msgstr "Extragroß"
+
+#: theme.json
+msgctxt "Border radius size name"
+msgid "None"
+msgstr "Keine"
+
+#: theme.json
+msgctxt "Border radius size name"
+msgid "Small"
+msgstr "Klein"
+
+#: theme.json
+msgctxt "Border radius size name"
+msgid "Medium"
+msgstr "Mittel"
+
+#: theme.json
+msgctxt "Border radius size name"
+msgid "Large"
+msgstr "Groß"
+
+#: theme.json
+msgctxt "Border radius size name"
+msgid "Full"
+msgstr "Voll"
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Small"
+msgstr "Klein"
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Medium"
+msgstr "Mittel"
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Large"
+msgstr "Groß"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "H1"
+msgstr "H1"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "H2"
+msgstr "H2"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "H3"
+msgstr "H3"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Blank"
+msgstr "Leer"

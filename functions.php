@@ -9,7 +9,7 @@
  */
 
 if ( ! defined( '_S_VERSION' ) ) {
-	define( '_S_VERSION', '3.2.0' );
+	define( '_S_VERSION', '3.3.0' );
 }
 
 /**
@@ -106,6 +106,26 @@ function _s_setup(): void {
 	add_theme_support( 'block-template-parts' );
 }
 add_action( 'after_setup_theme', '_s_setup' );
+
+/**
+ * Use languages/de_DE.mo for the other German locales (de_AT, de_CH, de_DE_formal ...).
+ * WordPress has no locale fallback. A translation that exists for the exact locale wins.
+ *
+ * @param string $mofile Path to the .mo file.
+ * @param string $domain Text domain.
+ */
+function _s_german_locale_fallback( string $mofile, string $domain ): string {
+	if ( '_s' !== $domain || ! preg_match( '/^de_\w+\.mo$/', basename( $mofile ) ) ) {
+		return $mofile;
+	}
+
+	if ( is_readable( $mofile ) || is_readable( substr( $mofile, 0, -3 ) . '.l10n.php' ) ) {
+		return $mofile;
+	}
+
+	return get_template_directory() . '/languages/de_DE.mo';
+}
+add_filter( 'load_textdomain_mofile', '_s_german_locale_fallback', 10, 2 );
 
 /**
  * Set the content width in pixels.
