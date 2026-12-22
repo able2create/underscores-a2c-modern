@@ -9,7 +9,7 @@ Both scripts replace the `_s` placeholders (text domain, function prefix, consta
 Run from the WordPress root, with the theme repository checked out anywhere:
 
 ```bash
-/path/to/underscores-a2c-modern/install-theme.sh sundp "a2c - Theme" "Martin" "https://able2create.com"
+/path/to/underscores-a2c-modern/install-theme.sh your-theme-slug "Your Theme Name" "Your Name" "https://example.com"
 ```
 
 Arguments: theme slug (lowercase letters, digits, hyphens), theme name, author, author URL. Add `-y` as a fifth argument to skip the confirmation. If `WP_THEMES_DIR` is set it is used instead of `wp-content/themes`.
@@ -22,9 +22,9 @@ The script copies the theme to `wp-content/themes/<slug>` (without `.git`, `.git
 cd wp-content/themes/
 git clone https://github.com/able2create/underscores-a2c-modern.git _s
 cd _s
-./setup.sh sundp "a2c - Theme" "Martin" "https://able2create.com"
-cd .. && mv _s sundp
-wp theme activate sundp
+./setup.sh your-theme-slug "Your Theme Name" "Your Name" "https://example.com"
+cd .. && mv _s your-theme-slug
+wp theme activate your-theme-slug
 ```
 
 `setup.sh` modifies the files in the directory it lives in. It asks to continue and whether to remove development files (`.git`, `.github`, docs, `composer.json`, `phpcs.xml.dist`, the install scripts); `-y` as a fifth argument answers both with yes. The directory name must match the slug, so rename it afterwards as shown.
@@ -44,7 +44,7 @@ wp theme activate sundp
 
 ## After installing
 
-- The prefix replacement also renames the theme's filters: `_s_features` becomes `sundp_features` and `_s_rest_blocked_namespaces` becomes `sundp_rest_blocked_namespaces`. The README describes them under their original names.
+- The prefix replacement also renames the theme's filters: `_s_features` becomes `your_theme_slug_features` and `_s_rest_blocked_namespaces` becomes `your_theme_slug_rest_blocked_namespaces`. The README describes them under their original names.
 - Colors, typography, spacing and layout are set in `theme.json`.
 - The security and performance defaults in `inc/security.php` and `inc/performance.php` are active from the start. Comments, widget removal, frontend heartbeat and Dashicons removal can be switched off with the features filter (see the README).
 - Run `composer install` only if you want the lint tools (`composer lint:wpcs`, `composer lint:php`).
